@@ -34,6 +34,21 @@ export function savePhrases(phrases) {
   save(PHRASES_KEY, phrases)
 }
 
+export async function fetchRemote() {
+  const res = await fetch('/api/data')
+  if (!res.ok) throw new Error(`GET /api/data failed: ${res.status}`)
+  return res.json()
+}
+
+export async function pushRemote(data) {
+  const res = await fetch('/api/data', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  if (!res.ok) throw new Error(`POST /api/data failed: ${res.status}`)
+}
+
 export function newId() {
   return crypto.randomUUID
     ? crypto.randomUUID()
